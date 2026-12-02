@@ -19,5 +19,10 @@ Backend application developed in **Spring Boot** for support in learning develop
 4. Run applicsation by command:
 ```bash
    mvn clean spring-boot:run
+   ```
 
-
+### Command Parsing (Strategy Pattern)
+Input raw syntaxes are parsed into structured `CommandDTO` (with Arguments) objects using **Strategy Pattern** :
+- `Command Parser` defines the contract (`supports()` and `parse()`), so the strategies are interchangeable
+- Concrete implementations (such as `CLICommandParser`etc.) encapsulate parsing logic depending on input format
+- Context `MasterCommandParser` resolves matching between `CommandParser` and concrete strategy without modification of inner logic
