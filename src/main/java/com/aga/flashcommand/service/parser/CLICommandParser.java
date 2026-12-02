@@ -16,15 +16,17 @@ public class CLICommandParser implements CommandParser{
     private static final Pattern CLI_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]+(\\s+.*)?$");
     @Override
     public boolean supports(String rawSyntax) {
-        String trimmed= rawSyntax.trim();
-        return CLI_PATTERN.matcher(trimmed).matches();
+        if (rawSyntax == null || rawSyntax.isBlank()) {
+            return false;
+        }
+
+        return CLI_PATTERN.matcher(rawSyntax.trim()).matches();
     }
 
     @Override
     public CommandDTO parse(String rawSyntax) {
-        if (rawSyntax == null || rawSyntax.isBlank()) {
-            throw new IllegalArgumentException("Raw syntax cannot be empty");
-        }
+
+
         String trimmed = rawSyntax.trim();
         String[] tokens= trimmed.split("\\s+");
         

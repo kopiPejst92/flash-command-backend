@@ -14,9 +14,10 @@ import jakarta.persistence.Id;
 // import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name="commands")
+@Table(name="commands", uniqueConstraints = @UniqueConstraint(columnNames = {"tool","syntax"}))
 public class Command implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,12 +27,16 @@ public class Command implements Serializable {
     private String syntax;
     @Column(nullable=false, unique=false)
     private String description;
-    @Column(nullable=false, unique = true)
+    @Column(nullable=false, unique = false)
     private String tool;
     @OneToMany(mappedBy = "command", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<FlashCard> flashcards;
     @OneToMany(mappedBy = "command", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Argument> arguments;
+
+    protected Command(){
+        
+    }
 
     public Command(String syntax, String description) {
         this.syntax = syntax;
