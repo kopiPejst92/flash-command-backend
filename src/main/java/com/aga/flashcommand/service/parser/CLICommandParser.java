@@ -25,8 +25,6 @@ public class CLICommandParser implements CommandParser{
 
     @Override
     public CommandDTO parse(String rawSyntax) {
-
-
         String trimmed = rawSyntax.trim();
         String[] tokens= trimmed.split("\\s+");
         
