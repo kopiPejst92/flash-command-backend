@@ -16,6 +16,7 @@ public class GlobalExceptionHander {
         Map<String, String> errors = ex.getBindingResult().getFieldErrors().stream()
         .collect(Collectors.toMap(fe -> fe.getField(), fe -> String.valueOf(fe.getDefaultMessage()), (a,b) -> a));
         ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
+        pd.setProperty("errors", errors);
         return pd;
     }
 

@@ -14,6 +14,8 @@ import com.aga.flashcommand.dto.CommandDTO;
 public class CLICommandParser implements CommandParser{
 
     private static final Pattern CLI_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]+(\\s+.*)?$");
+    private static final Pattern SUBCOMMAND_PATTERN = Pattern.compile("^[a-zA-Z][a-zA-Z0-9_-]*$");
+
     @Override
     public boolean supports(String rawSyntax) {
         if (rawSyntax == null || rawSyntax.isBlank()) {
@@ -25,18 +27,18 @@ public class CLICommandParser implements CommandParser{
 
     @Override
     public CommandDTO parse(String rawSyntax) {
-        String trimmed = rawSyntax.trim();
-        String[] tokens= trimmed.split("\\s+");
+        String[] tokens= rawSyntax.trim().split("\\s+");
         
-        List<ArgumentDTO> argumentDTOs = new ArrayList<>();
+        boolean hasTool = tokens.length > 1 && SUBCOMMAND_PATTERN.matcher(tokens[1]).matches();
         
-        if(tokens.length> 2){
-            argumentDTOs = Arrays.stream(tokens)
-                .skip(2)
+        String tool = hasTool ? tokens[0] : null;
+        String syntax = hasTool ? tokens[1] : tokens[0];
+
+        List<ArgumentDTO> argumentDTOs = Arrays.stream(tokens)
+                .skip(hasTool ? 2 : 1)
                 .map(token-> new ArgumentDTO(null, token, "Parsed argument"))
                 .toList();
-        }
         
-        return new CommandDTO(null, tokens[0], tokens[1], "Parsed CLI command", argumentDTOs);
+        return new CommandDTO(null, tool, syntax, "Parsed CLI command", argumentDTOs);
     }
 }
