@@ -53,13 +53,13 @@ public class FlashCardService {
     }
 
     @Transactional
-    public FlashCardDTO updateFlashCard(FlashCardDTO flashCardDTO){
+    public FlashCardResponseDTO updateFlashCard(FlashCardDTO flashCardDTO){
         FlashCard toUpdate=flashCardRepository.findById(flashCardDTO.id()).orElseThrow(() -> new CardNotFoundException("Flash card is not found"));
         Command command = commandService.getOrCreateCommand(flashCardDTO.rawCommandString(), flashCardDTO.command());
         toUpdate.setCommand(command);
         toUpdate.setTitle(flashCardDTO.title());
         toUpdate.setProblemTags(flashCardDTO.problemTags());
-        return flashCardMapper.toDto(toUpdate);
+        return flashCardMapper.toResponseDTO(toUpdate);
     }
 
     @Transactional(readOnly=true)
@@ -73,6 +73,7 @@ public class FlashCardService {
         return flashCardMapper.toResponseDTO(found);
     }
 
+    @Transactional 
     public void deleteFlashCard(Long id){
         flashCardRepository.deleteFlashCardById(id);
     }

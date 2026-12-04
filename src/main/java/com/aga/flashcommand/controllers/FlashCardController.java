@@ -45,8 +45,8 @@ public class FlashCardController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<FlashCardDTO> updateFlashCard(@Valid @RequestBody FlashCardDTO flashCardDTO){
-        FlashCardDTO updatedFlashCard = flashCardService.updateFlashCard(flashCardDTO);
+    public ResponseEntity<FlashCardResponseDTO> updateFlashCard(@Valid @RequestBody FlashCardDTO flashCardDTO){
+        FlashCardResponseDTO updatedFlashCard = flashCardService.updateFlashCard(flashCardDTO);
         return new ResponseEntity<>(updatedFlashCard, HttpStatus.OK);
     }
 }

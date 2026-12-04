@@ -16,8 +16,10 @@ public class MasterCommandParser {
     }
 
     public CommandDTO parse(String rawString) {
+        if (rawString == null || rawString.isBlank()) {
+            throw new IllegalArgumentException("Raw command cannot be empty");
+        }
         String trimmed = rawString.trim();
-
         return parsers.stream()
                 .filter(strategy -> strategy.supports(trimmed)) 
                 .findFirst()
