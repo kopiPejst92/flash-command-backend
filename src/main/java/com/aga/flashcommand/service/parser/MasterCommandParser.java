@@ -23,6 +23,6 @@ public class MasterCommandParser {
                 .filter(strategy -> strategy.supports(trimmed)) 
                 .findFirst()
                 .map(strategy -> strategy.parse(trimmed))
-                .orElseThrow(() -> new IllegalArgumentException("Command not: " + rawString));
+                .orElseThrow(() -> new IllegalArgumentException("Unsupported command format: " + rawString));
     }
 }
