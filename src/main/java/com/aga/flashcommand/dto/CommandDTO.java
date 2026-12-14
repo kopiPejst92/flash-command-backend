@@ -24,7 +24,8 @@ public record CommandDTO(
     public CommandDTO {
         tool = (tool == null || tool.isBlank()) ? null : tool.strip();
         //syntax is validated, but this is to make sure that we won't have NullPointerException by stripping
-        syntax = syntax == null ? null : syntax.strip();
+        //null is passed through - it will be rejected by @NotBlank with clear message 400
+        syntax = (syntax == null) ? null : syntax.strip();
         
     }
 }
