@@ -16,7 +16,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name="commands", uniqueConstraints = @UniqueConstraint(columnNames = {"tool","syntax"}))
+@Table(name="commands", uniqueConstraints = @UniqueConstraint(name= "uk_commands_tool_syntax", columnNames = {"tool","syntax"}))
 public class Command implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

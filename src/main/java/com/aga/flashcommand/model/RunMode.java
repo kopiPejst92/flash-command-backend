@@ -19,9 +19,7 @@ public class RunMode {
 
     private String description;
 
-    protected  RunMode(){
-        
-    }
+    protected  RunMode(){}
 
    public RunMode(String name) {
     this.name = name;
