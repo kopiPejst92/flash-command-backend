@@ -5,5 +5,5 @@ import com.aga.flashcommand.dto.CommandDTO;
 //Strategy interface
 public interface CommandParser {
     boolean supports(String rawSyntax);
-    CommandDTO parse(String r);
+    CommandDTO parse(String rawSyntax);
 }

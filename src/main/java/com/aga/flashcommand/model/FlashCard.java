@@ -30,7 +30,7 @@ public class FlashCard {
     @Column(name="tag")
     List<String> problemTags;
     
-    public FlashCard() {}
+    protected FlashCard() {}
 
     public FlashCard(String title, Command command){
         this.title=title;
