@@ -25,7 +25,7 @@ public class Argument {
     @JoinColumn(name="command_id", nullable = false)
     private Command command;
 
-    public Argument() {
+    protected Argument() {
     }
 
     public Argument(String name, String description){
